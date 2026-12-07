@@ -1,8 +1,8 @@
-# FinQA Forge: End-to-End LLM Fine-Tuning for Financial Analysis
+# FinSight-AI: End-to-End LLM Fine-Tuning for Financial Analysis
 
-I built FinQA Forge to tackle a persistent issue with off-the-shelf open-weight LLMs in quantitative finance: general-purpose instruction models often approximate financial formulas, omit mandatory compliance disclaimers, and fail to maintain consistent structural formatting.
+I built FinSight-AI to tackle a persistent issue with off-the-shelf open-weight LLMs in quantitative finance: general-purpose instruction models often approximate financial formulas, omit mandatory compliance disclaimers, and fail to maintain consistent structural formatting.
 
-FinQA Forge is a parameter-efficient fine-tuning pipeline designed for financial Q&A, valuation modeling, and regulatory compliance. It takes an open-weight base checkpoint (`Qwen/Qwen2.5-1.5B-Instruct` by default, with support for Llama-3.2 and SmolLM2), trains it via 4-bit QLoRA and SFT on verified multi-turn financial problems, optionally aligns it with Direct Preference Optimization (DPO), benchmarks it against the base model on held-out test data, and exports a standalone merged model served through an authenticated FastAPI service.
+FinSight-AI is a parameter-efficient fine-tuning pipeline designed for financial Q&A, valuation modeling, and regulatory compliance. It takes an open-weight base checkpoint (`Qwen/Qwen2.5-1.5B-Instruct` by default, with support for Llama-3.2 and SmolLM2), trains it via 4-bit QLoRA and SFT on verified multi-turn financial problems, optionally aligns it with Direct Preference Optimization (DPO), benchmarks it against the base model on held-out test data, and exports a standalone merged model served through an authenticated FastAPI service.
 
 ---
 

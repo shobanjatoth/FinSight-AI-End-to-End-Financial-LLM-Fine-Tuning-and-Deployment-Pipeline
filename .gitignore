@@ -1,0 +1,65 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Model Checkpoints and Weights (Large Files)
+outputs/**/*.bin
+outputs/**/*.safetensors
+outputs/**/*.pt
+outputs/**/*.pth
+outputs/**/*.onnx
+outputs/**/*.gguf
+outputs_mock_demo/**/*.bin
+outputs_mock_demo/**/*.safetensors
+outputs_mock_demo/**/*.pt
+
+# TensorBoard & Logging
+outputs/**/events.out.tfevents.*
+outputs_mock_demo/**/events.out.tfevents.*
+*.log
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+snid/

@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "mock": true,
+  "train_loss": 0.3421,
+  "eval_loss": 0.4105,
+  "epochs_completed": 3,
+  "output_dir": "./outputs/qwen2.5-1.5b-finqa",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct"
+}

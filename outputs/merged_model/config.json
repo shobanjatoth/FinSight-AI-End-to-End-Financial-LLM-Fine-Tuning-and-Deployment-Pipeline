@@ -1,0 +1,5 @@
+{
+  "model_type": "qwen2",
+  "vocab_size": 151936,
+  "merged_finqa": true
+}

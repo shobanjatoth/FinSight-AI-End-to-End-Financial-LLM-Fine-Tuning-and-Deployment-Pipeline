@@ -1,0 +1,104 @@
+# =====================================================================
+# Financial Q&A LLM Fine-Tuning Pipeline Configuration
+# =====================================================================
+
+project:
+  name: "finqa-forge"
+  experiment_name: "qwen2.5-1.5b-finqa-v1"
+  seed: 42
+  output_dir: "./outputs/qwen2.5-1.5b-finqa"
+  logging_dir: "./outputs/logs"
+  device_map: "auto"
+
+data:
+  raw_seed_path: "./data/raw/seed_financial_data.jsonl"
+  gold_validation_path: "./data/raw/gold_validation_set.jsonl"
+  synthetic_output_path: "./data/synthetic/generated_finqa.jsonl"
+  processed_dir: "./data/processed"
+  train_path: "./data/processed/train.jsonl"
+  val_path: "./data/processed/val.jsonl"
+  test_path: "./data/processed/test.jsonl"
+  split_ratios: [0.80, 0.10, 0.10]
+  synthetic_sample_count: 250
+  max_seq_length: 1024
+  dedup_jaccard_threshold: 0.85
+  min_prompt_words: 5
+  min_response_words: 15
+
+model:
+  base_model_name_or_path: "Qwen/Qwen2.5-1.5B-Instruct"
+  torch_dtype: "bfloat16" # "float16", "bfloat16", "float32"
+  trust_remote_code: true
+  attn_implementation: "sdpa" # "eager", "sdpa", "flash_attention_2"
+  use_cache: false
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  load_in_8bit: false
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 50
+  save_strategy: "steps"
+  save_steps: 50
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+  early_stopping_patience: 3
+  early_stopping_threshold: 0.001
+  report_to: ["tensorboard"]
+
+evaluation:
+  batch_size: 4
+  max_new_tokens: 512
+  temperature: 0.2
+  top_p: 0.9
+  metrics:
+    - "rouge"
+    - "bleu"
+    - "numerical_accuracy"
+    - "format_adherence"
+    - "disclaimer_presence"
+  benchmark_thresholds:
+    min_rouge_l: 0.40
+    min_numerical_accuracy: 0.85
+    min_disclaimer_presence: 0.95
+    min_format_adherence: 0.90
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  model_dir: "./outputs/merged_model"
+  device: "cuda" # "cuda", "cpu", "auto"
+  max_concurrent_requests: 16

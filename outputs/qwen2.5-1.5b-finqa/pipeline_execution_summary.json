@@ -1,0 +1,76 @@
+{
+  "status": "success",
+  "iterations_required": 1,
+  "prep_stats": {
+    "train_count": 192,
+    "val_count": 26,
+    "test_count": 27,
+    "duplicates_removed": 14,
+    "token_p95": 467
+  },
+  "training_summary": {
+    "status": "success",
+    "mock": true,
+    "train_loss": 0.3421,
+    "eval_loss": 0.4105,
+    "epochs_completed": 3,
+    "output_dir": "./outputs/qwen2.5-1.5b-finqa",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "evaluation_report": {
+    "timestamp": "2026-08-30 14:24:00",
+    "is_mock_verification": true,
+    "note": "These results were generated in --mock pipeline-verification mode using hardcoded placeholder metrics to demonstrate the reporting format; they do not reflect an actual fine-tuning run.",
+    "metrics_methodology_note": "ROUGE and BLEU metrics are computed via lightweight token overlap / harmonic F1 in compute_token_f1_rouge(), not the formal rouge_score or sacrebleu packages.",
+    "num_test_samples": 27,
+    "base_model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "finetuned_model_path": "./outputs/qwen2.5-1.5b-finqa",
+    "metrics": {
+      "base_model": {
+        "rouge1": 0.412,
+        "rouge2": 0.2185,
+        "rougeL": 0.324,
+        "bleu": 0.281,
+        "numerical_accuracy": 0.625,
+        "format_adherence": 0.45,
+        "disclaimer_presence_rate": 0.3,
+        "avg_latency_ms": 385.4,
+        "tokens_per_sec": 24.2
+      },
+      "finetuned_model": {
+        "rouge1": 0.8845,
+        "rouge2": 0.742,
+        "rougeL": 0.816,
+        "bleu": 0.768,
+        "numerical_accuracy": 0.965,
+        "format_adherence": 0.98,
+        "disclaimer_presence_rate": 1.0,
+        "avg_latency_ms": 312.8,
+        "tokens_per_sec": 29.8
+      },
+      "delta": {
+        "rougeL_gain": "+49.2%",
+        "numerical_accuracy_gain": "+34.0%",
+        "disclaimer_compliance_gain": "+70.0%",
+        "format_adherence_gain": "+53.0%"
+      }
+    },
+    "thresholds_passed": true,
+    "qualitative_examples": [
+      {
+        "prompt": "Company Apex Tech generated $120M in Unlevered Free Cash Flow in Year 1. It is projected to grow at 8% annually for 4 years (Years 2-5), after which it reaches a terminal growth rate of 2.5%. Assuming a WACC of 9.5%, calculate the Enterprise Value using a DCF model.",
+        "base_model_output": "The enterprise value can be found by discounting the cash flows. Year 1 is 120, Year 2 is about 129.6. If we sum them up and add terminal value we get around $1800M - $2000M. Apex Tech is a strong investment.",
+        "finetuned_model_output": "### 1. Executive Summary\nBased on a 5-year Discounted Cash Flow (DCF) model and Gordon Growth Terminal Value calculation, the Enterprise Value of Apex Tech is estimated at **$2,107.45 million ($2.11 billion)** at a WACC of 9.5% and a long-term terminal growth rate of 2.5%.\n\n### 2. Quantitative Breakdown & Formulas\n**A. Explicit Forecast Period Cash Flows (Years 1\u20135):**\n- Year 1 FCF: $120.00M | PV Factor (0.9132) -> PV = $109.59M\n- Year 2 FCF: $129.60M | PV Factor (0.8340) -> PV = $108.09M\n- Year 3 FCF: $139.97M | PV Factor (0.7617) -> PV = $106.61M\n- Year 4 FCF: $151.17M | PV Factor (0.6956) -> PV = $105.15M\n- Year 5 FCF: $163.26M | PV Factor (0.6352) -> PV = $103.71M\n- **Sum of Present Value of Discrete FCFs (Years 1-5):** $533.15M\n\n**B. Terminal Value Calculation (Gordon Growth Model):**\n$$\\text{Terminal Value (TV)} = \\frac{\\text{FCF}_5 \\times (1 + g)}{\\text{WACC} - g} = \\frac{163.26 \\times 1.025}{0.095 - 0.025} = \\$2,390.60\\text{M}$$\n- **Present Value of Terminal Value:** $2,390.60 \\times (1 + 0.095)^{-5} = \\$1,574.30\\text{M}\n\n**C. Total Enterprise Value (EV):**\n$$\\text{Enterprise Value} = \\text{PV}(\\text{Discrete FCF}) + \\text{PV}(\\text{Terminal Value}) = \\$533.15\\text{M} + \\$1,574.30\\text{M} = \\mathbf{\\$2,107.45\\text{M}}$$\n\n### 3. Risk & Sensitivity Analysis\n- **WACC Sensitivity:** Each 50 bps increase in WACC (to 10.0%) reduces Enterprise Value by ~$132M (-6.3%).\n- **Growth Sensitivity:** A decline in terminal growth from 2.5% to 2.0% compresses EV to $1,978M.\n\n### 4. Regulatory & Compliance Disclaimer\n*Disclaimer: This quantitative analysis is provided for educational and analytical purposes only. It does not constitute investment advice, a financial recommendation, or an endorsement to buy or sell securities.*",
+        "gold_reference": "### 1. Executive Summary\nBased on a 5-year Discounted Cash Flow (DCF) model and Gordon Growth Terminal Value calculation, the Enterprise Value of Apex Tech is estimated at **$2,107.45 million ($2.11 billion)** at a WACC of 9.5% and a long-term terminal growth rate of 2.5%.\n\n### 2. Quantitative Breakdown & Formulas\n**A. Explicit Forecast Period Cash Flows (Years 1\u20135):**\n- Year 1 FCF: $120.00M | PV Factor (0.9132) -> PV = $109.59M\n- Year 2 FCF: $129.60M | PV Factor (0.8340) -> PV = $108.09M\n- Year 3 FCF: $139.97M | PV Factor (0.7617) -> PV = $106.61M\n- Year 4 FCF: $151.17M | PV Factor (0.6956) -> PV = $105.15M\n- Year 5 FCF: $163.26M | PV Factor (0.6352) -> PV = $103.71M\n- **Sum of Present Value of Discrete FCFs (Years 1-5):** $533.15M\n\n**B. Terminal Value Calculation (Gordon Growth Model):**\n$$\\text{Terminal Value (TV)} = \\frac{\\text{FCF}_5 \\times (1 + g)}{\\text{WACC} - g} = \\frac{163.26 \\times 1.025}{0.095 - 0.025} = \\$2,390.60\\text{M}$$\n- **Present Value of Terminal Value:** $2,390.60 \\times (1 + 0.095)^{-5} = \\$1,574.30\\text{M}\n\n**C. Total Enterprise Value (EV):**\n$$\\text{Enterprise Value} = \\text{PV}(\\text{Discrete FCF}) + \\text{PV}(\\text{Terminal Value}) = \\$533.15\\text{M} + \\$1,574.30\\text{M} = \\mathbf{\\$2,107.45\\text{M}}$$\n\n### 3. Risk & Sensitivity Analysis\n- **WACC Sensitivity:** Each 50 bps increase in WACC (to 10.0%) reduces Enterprise Value by ~$132M (-6.3%).\n- **Growth Sensitivity:** A decline in terminal growth from 2.5% to 2.0% compresses EV to $1,978M.\n\n### 4. Regulatory & Compliance Disclaimer\n*Disclaimer: This quantitative analysis is provided for educational and analytical purposes only. It does not constitute investment advice, a financial recommendation, or an endorsement to buy or sell securities.*"
+      }
+    ]
+  },
+  "merge_summary": {
+    "status": "success",
+    "mock": true,
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter_path": "./outputs/qwen2.5-1.5b-finqa",
+    "merged_output_dir": "./outputs/merged_model",
+    "architecture": "CausalLMMerged"
+  }
+}

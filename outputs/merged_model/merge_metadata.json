@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "mock": true,
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter_path": "./outputs/qwen2.5-1.5b-finqa",
+  "merged_output_dir": "./outputs/merged_model",
+  "architecture": "CausalLMMerged"
+}

@@ -99,8 +99,8 @@ finqa-forge/
 Clone the repository and set up a virtual environment:
 
 ```bash
-git clone https://github.com/yash-shah/finqa-forge.git
-cd finqa-forge
+git clone https://github.com/shobanjatoth/FinSight-AI-End-to-End-Financial-LLM-Fine-Tuning-and-Deployment-Pipeline
+cd FinSight-AI
 
 python -m venv venv
 # On Windows:
@@ -236,7 +236,3 @@ python run_pipeline.py --mode dpo --config ./configs/dpo_config.yaml
 For a deeper dive into the token economics, prompt overhead reductions, and failure mode analysis, see [`FINETUNING_VS_PROMPTING_REPORT.md`](./FINETUNING_VS_PROMPTING_REPORT.md).
 
 ---
-
-## License
-
-This project is released under the MIT License.
